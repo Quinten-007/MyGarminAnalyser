@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="author" content="Quinten De Smet" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Loopstatus</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <div class="brand">
+          <strong>Loopstatus</strong><span id="upd"></span>
+        </div>
+        <button class="icon" id="settingsBtn" aria-label="Instellingen">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+            <circle cx="16" cy="7" r="2" />
+            <circle cx="8" cy="17" r="2" />
+          </svg>
+        </button>
+        <div class="seg" role="group" aria-label="Periode in grafieken">
+          <button data-range="90">3 mnd</button>
+          <button data-range="180">6 mnd</button>
+          <button data-range="365">1 jaar</button>
+          <button data-range="9999">Alles</button>
+        </div>
+      </header>
+      <div id="app"></div>
+      <footer class="foot" id="credit"></footer>
+    </main>
+
+    <dialog id="setup">
+      <form id="setupForm" autocomplete="off">
+        <h2 id="setupTitle"></h2>
+        <p class="lead" id="setupLead"></p>
+        <fieldset>
+          <legend>Doelafstand</legend>
+          <div class="chips" id="chips"></div>
+          <input
+            id="distCustom"
+            inputmode="decimal"
+            placeholder="Afstand in km, bijvoorbeeld 12,5"
+            hidden
+          />
+        </fieldset>
+        <div class="row2">
+          <label
+            >Streeftijd<input
+              id="time"
+              inputmode="numeric"
+              placeholder="1:00:00"
+          /></label>
+          <label
+            >Streeftempo per km<input
+              id="pace"
+              inputmode="numeric"
+              placeholder="3:43"
+          /></label>
+        </div>
+        <p class="hintline">
+          Vul tijd (u:mm:ss of mm:ss) of tempo in, het andere veld rekent mee.
+        </p>
+        <label>Wedstrijddatum (optioneel)<input id="date" type="date" /></label>
+        <label
+          >Maximale hartslag (optioneel, anders schat ik die)<input
+            id="maxhr"
+            inputmode="numeric"
+            placeholder="bijvoorbeeld 190"
+        /></label>
+        <p class="err" id="err" hidden></p>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="skip"></button>
+          <button type="submit" class="btn">Opslaan</button>
+        </div>
+        <button type="button" class="link" id="reset" hidden>
+          Instellingen wissen
+        </button>
+      </form>
+    </dialog>
+
+    <script src="garmin_data.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

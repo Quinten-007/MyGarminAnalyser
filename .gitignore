@@ -1,0 +1,12 @@
+# Geheimen en persoonlijke data: NOOIT committen
+.env
+garmin_data.js
+garmin_data.json
+
+
+# Overig
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
+Thumbs.db
